@@ -1,0 +1,203 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}GearGrid | Admin Panel{% endblock %}
+
+{% block body %}
+<style>
+
+body {
+    background-color: #2F4858;
+    color: #C8B4A2;
+    font-family: 'Oswald', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;                 
+    height: 100%;
+    background-color: #1F303F;
+    padding-top: 35px;           
+    box-shadow: 2px 0 7px rgba(0,0,0,0.3);
+}
+.sidebar h2 {
+    text-align: center;
+    color: #C8B4A2;
+    margin-bottom: 35px;
+    letter-spacing: 1.5px;
+    font-size: 1.7rem;          
+}
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+.sidebar ul li {
+    padding: 18px 24px;           
+}
+.sidebar ul li a {
+    color: #C8B4A2;
+    text-decoration: none;
+    display: block;
+    font-weight: bold;
+    font-size: 1.05rem;           /* Medium font sz */
+    transition: 0.3s;
+    border-radius: 8px;
+}
+.sidebar ul li a:hover {
+    background-color: #22394A;
+    color: #ffffff;
+}
+
+/* Main Content */
+.main {
+    margin-left: 250px;           
+    padding: 45px;                /* Medium padding */
+}
+.main h1 {
+    color: #ffffff;
+    font-size: 2.3rem;            /* Medium heading */
+    margin-bottom: 30px;
+}
+
+/* Dashboard Cards */
+.dashboard-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;                    
+}
+.card {
+    background-color: #1F303F;
+    color: #ffffff;
+    padding: 28px;                
+    border-radius: 14px;
+    width: 250px;                 
+    text-align: center;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+}
+.card h3 {
+    font-size: 2.1rem;            
+    margin: 0;
+}
+.card p {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    color: #C8B4A2;
+}
+
+/* Table for Products/Orders */
+.table-section {
+    margin-top: 45px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #1F303F;
+    color: #C8B4A2;
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 1.05rem;           
+}
+table th, table td {
+    padding: 16px;                
+    border-bottom: 1px solid #2F4858;
+    text-align: left;
+}
+table th {
+    background-color: #22394A;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 1.15rem;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;                
+    margin-top: 40px;
+    background-color: #192733;
+    color: #C8B4A2;
+    font-size: 1rem;
+}
+</style>
+
+<!-- ✅ SIDEBAR NAVIGATION -->
+<div class="sidebar">
+   
+    <h2> GearGrid</h2>
+    <ul>
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="#">Manage Products</a></li>
+        <li><a href="#">Orders</a></li>
+        <li><a href="#">Users</a></li>
+        <li><a href="#">Reports</a></li>
+        <li><a href="#">Settings</a></li>
+    </ul>
+</div>
+
+<!-- ✅ MAIN CONTENT -->
+<div class="main">
+    <h1>Admin Dashboard</h1>
+
+    <!-- Stats -->
+    <div class="dashboard-cards">
+        <div class="card">
+            <h3>120</h3>
+            <p>Total Products</p>
+        </div>
+        <div class="card">
+            <h3>2+</h3>
+            <p>Registered Users</p>
+        </div>
+        <div class="card">
+            <h3>1</h3>
+            <p>Pending Orders</p>
+        </div>
+        <div class="card">
+            <h3>₱5,000</h3>
+            <p>Monthly Sales</p>
+        </div>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="table-section">
+        <h2 style="color:#ffffff;">Recent Orders</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#00123</td>
+                    <td>John Ralf</td>
+                    <td>Pending</td>
+                    <td>₱15,000</td>
+                    <td>Sept 23, 2025</td>
+                </tr>
+                <tr>
+                
+                    <td>#00124</td>
+                    <td>John Pual</td>
+                    <td>Completed</td>
+                    <td>₱8,500</td>
+                    <td>Sept 22, 2025</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ✅ FOOTER -->
+<footer>
+    &copy; {{ "now"|date("Y") }} GearGrid Admin Panel. All Rights Reserved.
+</footer>
+{% endblock %}
