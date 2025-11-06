@@ -1,0 +1,99 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Order #{{ order.id }} | GearGrid Admin{% endblock %}
+
+{% block stylesheets %}
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="{{ asset('Css/admin_layout.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="dashboard">
+    <!-- Sidebar -->
+    {% include 'partials/_sidebar.html.twig' %}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="top-header">
+            <h1>Order #{{ order.id }} Details</h1>
+            <div class="user-info">
+                <img src="https://ui-avatars.com/api/?name=John+Ralf&background=17a2b8&color=fff"
+                     alt="User" style="width:35px;height:35px;border-radius:50%;">
+                <span>John Ralf</span>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div class="table-card" style="padding: 40px;">
+                <h2 style="color: #fff; margin-bottom: 25px;">
+                    <i class="fas fa-receipt"></i> Order Information
+                </h2>
+
+                <table class="styled-table">
+                    <tbody>
+                        <tr>
+                            <th style="color: #17a2b8;">Order ID</th>
+                            <td>#{{ order.id }}</td>
+                        </tr>
+                        <tr>
+                            <th style="color: #17a2b8;">Customer</th>
+                            <td>{{ order.customer }}</td>
+                        </tr>
+                        <tr>
+                            <th style="color: #17a2b8;">Status</th>
+                            <td>
+                                {% if order.status == 'Pending' %}
+                                    <span class="status-badge status-pending">Pending</span>
+                                {% elseif order.status == 'Completed' %}
+                                    <span class="status-badge status-completed">Completed</span>
+                                {% else %}
+                                    <span class="status-badge">{{ order.status }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th style="color: #17a2b8;">Total</th>
+                            <td>₱{{ order.total|number_format(2, '.', ',') }}</td>
+                        </tr>
+                        <tr>
+                            <th style="color: #17a2b8;">Date</th>
+                            <td>{{ order.date|date('F j, Y, g:i a') }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2 style="color: #fff; margin: 40px 0 20px 0;">Items Ordered</h2>
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Item Name</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order.items %}
+                            <tr>
+                                <td>{{ item.name }}</td>
+                                <td>₱{{ item.price|number_format(2, '.', ',') }}</td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="2" style="text-align:center;">No items found for this order.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div class="gg-action-row" style="margin-top: 30px;">
+                    <a href="{{ path('app_order_index') }}" class="btn btn-view">
+                        <i class="fas fa-arrow-left"></i> Back to Orders
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

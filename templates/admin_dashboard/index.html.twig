@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}GearGrid | Admin Dashboard{% endblock %}
+
+{% block stylesheets %}
+<!-- Font Awesome for Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Google Fonts for Oswald -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+<link rel="stylesheet" href="{{ asset('Css/admin_dashbourd.css') }}">
+<link rel="stylesheet" href="{{ asset('css/admin_layout.css') }}"> 
+{% endblock %}
+
+{% block body %}
+<div class="dashboard">
+    <!-- Sidebar -->
+    {% include 'partials/_sidebar.html.twig' %}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header -->
+        <div class="top-header">
+            <h1>Admin Dashboard</h1>
+            <div class="user-info">
+                {# <span class="moon-icon">🌙</span> #}
+                <div class="profile">
+                    <img src="https://ui-avatars.com/api/?name=John+Ralf&background=17a2b8&color=fff" alt="User ">
+                    <span>John Ralf</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Stats Cards -->
+            <div class="dashboard-cards">
+                <div class="card">
+                    <i class="fas fa-boxes"></i>
+                    <h3>120</h3>
+                    <p>Total Products</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-users"></i>
+                    <h3>2+</h3>
+                    <p>Registered Users</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>1</h3>
+                    <p>Pending Orders</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>₱5,000</h3>
+                    <p>Monthly Sales</p>
+                </div>
+            </div>
+
+            <!-- Recent Orders Table -->
+            <div class="table-section">
+                <h2>Recent Orders</h2>
+                <div class="table-card">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Status</th>
+                                <th>Total</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#00123</td>
+                                <td>John Ralf</td>
+                                <td><span class="status-badge status-pending">Pending</span></td>
+                                <td>₱15,000</td>
+                                <td>Sept 23, 2025</td>
+                            </tr>
+                            <tr>
+                                <td>#00124</td>
+                                <td>John Paul</td>
+                                <td><span class="status-badge status-completed">Completed</span></td>
+                                <td>₱8,500</td>
+                                <td>Sept 22, 2025</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        &copy; {{ "now"|date("Y") }} GearGrid Admin Panel. All Rights Reserved.
+    </footer>
+</div>
+{% endblock %}

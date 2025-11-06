@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Settings | GearGrid Admin{% endblock %}
+
+{% block stylesheets %}
+<!-- Font Awesome for Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Shared Admin Layout -->
+<link rel="stylesheet" href="{{ asset('css/admin_layout.css') }}">
+<!-- Page Specific CSS -->
+<link rel="stylesheet" href="{{ asset('css/admin_setting_index.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="dashboard">
+    <!-- Sidebar -->
+    {% include 'partials/_sidebar.html.twig' %}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header -->
+        <div class="top-header">
+            <h1>System Settings</h1>
+            <div class="user-info">
+                <div class="profile">
+                    <img src="https://ui-avatars.com/api/?name=John+Ralf&background=17a2b8&color=fff" alt="User">
+                    <span>John Ralf</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="content-header">
+                <h1>Settings</h1>
+            </div>
+
+            <!-- Settings Grid -->
+            <div class="settings-grid">
+                <div class="setting-card">
+                    <i class="fas fa-store"></i>
+                    <h3>Store Settings</h3>
+                    <p>Configure your store name, logo, contact information, and business details.</p>
+                    <a href="#" class="btn btn-view"><i class="fas fa-edit"></i> Configure</a>
+                </div>
+
+                <div class="setting-card">
+                    <i class="fas fa-bell"></i>
+                    <h3>Notifications</h3>
+                    <p>Manage email notifications, alerts, and system announcements.</p>
+                    <a href="#" class="btn btn-view"><i class="fas fa-edit"></i> Configure</a>
+                </div>
+
+                <div class="setting-card">
+                    <i class="fas fa-credit-card"></i>
+                    <h3>Payment Methods</h3>
+                    <p>Set up and manage payment gateways and transaction settings.</p>
+                    <a href="#" class="btn btn-view"><i class="fas fa-edit"></i> Configure</a>
+                </div>
+
+                <div class="setting-card">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>Shipping Options</h3>
+                    <p>Configure shipping methods, rates, and delivery zones.</p>
+                    <a href="#" class="btn btn-view"><i class="fas fa-edit"></i> Configure</a>
+                </div>
+
+                <div class="setting-card">
+                    <i class="fas fa-lock"></i>
+                    <h3>Security</h3>
+                    <p>Manage security settings, two-factor authentication, and access control.</p>
+                    <a href="#" class="btn btn-view"><i class="fas fa-edit"></i> Configure</a>
+                </div>
+
+                <div class="setting-card">
+                    <i class="fas fa-database"></i>
+                    <h3>Backup & Restore</h3>
+                    <p>Create backups and restore your system data when needed.</p>
+                    <a href="#" class="btn btn-view"><i class="fas fa-edit"></i> Configure</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        &copy; {{ "now"|date("Y") }} GearGrid Admin Panel. All Rights Reserved.
+    </footer>
+</div>
+{% endblock %}

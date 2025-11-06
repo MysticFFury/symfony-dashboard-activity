@@ -1,0 +1,107 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Users | GearGrid Admin{% endblock %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('css/admin_layout.css') }}">
+<link rel="stylesheet" href="{{ asset('css/admin_user_index.css') }}">  
+{% endblock %}
+
+{% block body %}
+<div class="dashboard">
+    <!-- Sidebar -->
+    {% include 'partials/_sidebar.html.twig' %}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header -->
+        <div class="top-header">
+            <h1>Users</h1>
+            <div class="user-info">
+                <div class="profile">
+                    <img src="https://ui-avatars.com/api/?name=John+Ralf&background=17a2b8&color=fff" alt="User">
+                    <span>John Ralf</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="content-header">
+                <h1>User List</h1>
+                <div class="content-actions">
+                    <input type="text" id="userSearch" class="search-input" placeholder="🔍 Search users...">
+                </div>
+            </div>
+
+            <!-- Users Table -->
+            <div class="table-card">
+                <table id="userTable" class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>John Ralf</td>
+                            <td>johnralf@gmail.com</td>
+                            <td><span class="role-badge role-admin">Admin</span></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>John Paul</td>
+                            <td>johnpaul@gmail.com</td>
+                            <td><span class="role-badge role-customer">Customer</span></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Jane Doe</td>
+                            <td>jane@example.com</td>
+                            <td><span class="role-badge role-customer">Customer</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p id="noResults" class="no-results" style="display:none;">No matching users found.</p>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+function initializeUserSearch() {
+    const input = document.getElementById("userSearch");
+    const rows = document.querySelectorAll("#userTable tbody tr");
+    const noResults = document.getElementById("noResults");
+
+    if (!input) return;
+
+    input.addEventListener("keyup", function() {
+        const term = input.value.toLowerCase();
+        let visible = 0;
+
+        rows.forEach(row => {
+            const match = row.textContent.toLowerCase().includes(term);
+            row.style.display = match ? "" : "none";
+            if (match) visible++;
+        });
+
+        noResults.style.display = visible === 0 ? "block" : "none";
+    });
+}
+
+// Run after full load and after Turbo navigation
+document.addEventListener("DOMContentLoaded", initializeUserSearch);
+document.addEventListener("turbo:load", initializeUserSearch);
+</script>
+{% endblock %}
+
+

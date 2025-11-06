@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reports | GearGrid Admin{% endblock %}
+
+{% block stylesheets %}
+<!-- Font Awesome for Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link rel="stylesheet" href="{{ asset('Css/admin_report_index.css') }}">
+<link rel="stylesheet" href="{{ asset('Css/admin_layout.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="dashboard">
+    <!-- Sidebar -->
+    {% include 'partials/_sidebar.html.twig' %}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header -->
+        <div class="top-header">
+            <h1>Reports & Analytics</h1>
+            <div class="user-info">
+                {# <span class="moon-icon">🌙</span> #}
+                <div class="profile">
+                    <img src="https://ui-avatars.com/api/?name=John+Ralf&background=17a2b8&color=fff" alt="User">
+                    <span>John Ralf</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Content Area -->
+        <div class="content-area">
+            <h1>Reports Dashboard</h1>
+
+            <!-- Report Cards -->
+            <div class="dashboard-cards">
+                <div class="card">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <h3>₱120,500</h3>
+                    <p>Total Revenue</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>+25%</h3>
+                    <p>Sales Growth</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-box-open"></i>
+                    <h3>85</h3>
+                    <p>Products Sold</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-users"></i>
+                    <h3>42</h3>
+                    <p>Active Customers</p>
+                </div>
+            </div>
+
+            <!-- Report Info Section -->
+            <div class="report-info">
+                <h2><i class="fas fa-info-circle"></i> Report Information</h2>
+                <p>
+                    This reports section provides comprehensive analytics and insights about your GearGrid store performance. 
+                    Monitor sales trends, track customer behavior, analyze product performance, and make data-driven decisions 
+                    to grow your business effectively.
+                </p>
+                <p style="margin-top: 15px;">
+                    <strong>Available Reports:</strong> Sales Reports, Customer Analytics, Product Performance, Revenue Tracking, and Inventory Analysis.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        &copy; {{ "now"|date("Y") }} GearGrid Admin Panel. All Rights Reserved.
+    </footer>
+</div>
+{% endblock %}

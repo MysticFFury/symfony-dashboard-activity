@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Categories | GearGrid Admin{% endblock %}
+
+{% block body %}
+<div class="dashboard">
+    {% include 'partials/_sidebar.html.twig' %}
+    <main class="main-content">
+        <div class="top-header">
+            <h1>Categories</h1>
+            <div class="user-info">
+                <div class="profile">
+                    <img src="https://ui-avatars.com/api/?name=John+Ralf&background=17a2b8&color=fff" alt="">
+                    <span>John Ralf</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div class="content-header">
+                <h1>Category List</h1>
+                <div class="content-actions">
+                    <input type="text" id="categorySearch" class="search-input" placeholder="🔍 Search categories...">
+                    <a href="{{ path('app_category_new') }}" class="btn-add"><i class="fas fa-plus"></i> Add Category</a>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <table id="categoryTable" class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for category in categories %}
+                            <tr>
+                                <td>{{ category.id }}</td>
+                                <td>{{ category.name }}</td>
+                                <td>{{ category.description }}</td>
+                                <td>
+                                    <a href="{{ path('app_category_show', {'id': category.id}) }}" class="btn-view"><i class="fas fa-eye"></i> View</a>
+                                    <a href="{{ path('app_category_edit', {'id': category.id}) }}" class="btn-edit"><i class="fas fa-edit"></i> Edit</a>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="4" style="text-align:center;">No categories found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+{% block javascripts %}
+<script>
+document.addEventListener("DOMContentLoaded", initSearch);
+document.addEventListener("turbo:load", initSearch);
+
+function initSearch() {
+    const input = document.querySelector(".search-input");
+    const rows = document.querySelectorAll(".styled-table tbody tr");
+    const noResults = document.getElementById("noResults");
+
+    if (!input || !rows.length) return;
+
+    input.addEventListener("keyup", function () {
+        const term = this.value.toLowerCase();
+        let visible = 0;
+
+        rows.forEach(row => {
+            const text = row.textContent.toLowerCase();
+            const match = text.includes(term);
+            row.style.display = match ? "" : "none";
+            if (match) visible++;
+        });
+
+        if (noResults) noResults.style.display = visible === 0 ? "block" : "none";
+    });
+}
+</script>
+{% endblock %}
+
+{% endblock %}
