@@ -1,8 +1,11 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Admin Dashboard{% endblock %}
+{% block title %}Dashboard{% endblock %}
 
 {% block body %}
-    <h1>Welcome to the Admin Dashboard!</h1>
-    <p>You are logged in as <strong>{{ user.email }}</strong>.</p>
+    <div style="text-align:center; margin-top:100px; font-family:Arial;">
+        <h1>Welcome to the Dashboard</h1>
+        <h3>Hello, {{ username }}</h3>
+        <p style="font-size:20px; color:#17a2b8;">{{ message }}</p>
+    </div>
 {% endblock %}
